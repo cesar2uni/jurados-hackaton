@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Evaluación de Jurados</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin-body">
+
+<div id="login-screen" class="login-screen" hidden>
+  <div class="login-card">
+    <h1>Panel de Administrador</h1>
+    <div class="field">
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="login-password">Contraseña</label>
+      <input type="password" id="login-password" autocomplete="current-password">
+    </div>
+    <button id="login-btn" class="btn" style="width:100%">Ingresar</button>
+    <div id="login-error" class="error-text"></div>
+  </div>
+</div>
+
+<div id="admin-panel" hidden>
+  <header class="app-header">
+    <div>
+      <h1>Panel de Administrador</h1>
+      <div class="subtitle">Feria de Innovación en Salud 2026</div>
+    </div>
+    <button id="logout-btn" class="btn btn-ghost btn-small">Cerrar sesión</button>
+  </header>
+
+  <nav class="admin-tabs">
+    <button class="admin-tab active" data-tab="dashboard">Dashboard</button>
+    <button class="admin-tab" data-tab="detalle-jurado">Detalle por jurado</button>
+    <button class="admin-tab" data-tab="equipos">Equipos</button>
+    <button class="admin-tab" data-tab="criterios">Criterios</button>
+    <button class="admin-tab" data-tab="jurados">Jurados</button>
+  </nav>
+
+  <div class="admin-content">
+
+    <section id="tab-dashboard" class="admin-section active">
+      <div class="section-header">
+        <h2>Resultados</h2>
+        <div class="export-buttons">
+          <button id="export-excel-btn" class="btn btn-secondary btn-small">Exportar a Excel</button>
+          <button id="export-pdf-btn" class="btn btn-secondary btn-small">Exportar a PDF</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" id="dashboard-table">
+          <thead>
+            <tr>
+              <th>Ruta</th>
+              <th>Pos.</th>
+              <th>N° Expositor</th>
+              <th>Equipo</th>
+              <th>Puntaje (0-100)</th>
+            </tr>
+          </thead>
+          <tbody id="dashboard-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-detalle-jurado" class="admin-section">
+      <div class="section-header">
+        <h2>Detalle por jurado</h2>
+        <select id="jurado-select" class="inline-input" style="max-width:240px"></select>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" id="detalle-table">
+          <thead><tr id="detalle-thead-row"><th>Equipo</th></tr></thead>
+          <tbody id="detalle-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-equipos" class="admin-section">
+      <div class="section-header"><h2>Gestión de equipos</h2></div>
+      <div class="table-scroll">
+        <table class="data-table" id="equipos-table">
+          <thead>
+            <tr>
+              <th>N° Expositor</th>
+              <th>Nombre</th>
+              <th>Ruta</th>
+              <th>Bloque</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="equipos-tbody"></tbody>
+        </table>
+      </div>
+      <button id="add-equipo-btn" class="btn btn-small">+ Agregar equipo</button>
+    </section>
+
+    <section id="tab-criterios" class="admin-section">
+      <div class="section-header"><h2>Gestión de criterios</h2></div>
+      <div id="peso-warning"></div>
+      <div class="table-scroll">
+        <table class="data-table" id="criterios-table">
+          <thead>
+            <tr>
+              <th>Orden</th>
+              <th>Nombre</th>
+              <th>Peso (%)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="criterios-tbody"></tbody>
+        </table>
+      </div>
+      <button id="add-criterio-btn" class="btn btn-small">+ Agregar criterio</button>
+    </section>
+
+    <section id="tab-jurados" class="admin-section">
+      <div class="section-header"><h2>Gestión de jurados</h2></div>
+      <div class="table-scroll">
+        <table class="data-table" id="jurados-table">
+          <thead><tr><th>Nombre</th><th></th></tr></thead>
+          <tbody id="jurados-tbody"></tbody>
+        </table>
+      </div>
+      <button id="add-jurado-btn" class="btn btn-small">+ Agregar jurado</button>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

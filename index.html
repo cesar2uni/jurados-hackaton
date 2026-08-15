@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación de Jurados - Feria Innovación en Salud 2026</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="who-screen" class="who-screen" hidden>
+  <h1>¿Quién eres?</h1>
+  <p>Toca tu nombre para empezar a calificar</p>
+  <div id="jurado-picker" class="jurado-picker"></div>
+</div>
+
+<div id="rating-screen" hidden>
+  <header class="app-header">
+    <div>
+      <h1 id="jurado-nombre-header">Jurado</h1>
+      <div class="subtitle">Feria de Innovación en Salud 2026</div>
+    </div>
+    <button id="change-jurado-btn" class="btn btn-ghost btn-small">Cambiar de jurado</button>
+  </header>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-label" id="progress-label">0/20 equipos calificados</div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <div id="ruta-hematologica-section" class="ruta-section ruta-hematologica">
+    <div class="ruta-title">Ruta Hematológica</div>
+    <div class="bloque-label">Bloque 1</div>
+    <div id="hema-bloque1" class="equipos-list"></div>
+    <div class="bloque-label">Bloque 2</div>
+    <div id="hema-bloque2" class="equipos-list"></div>
+  </div>
+
+  <div id="ruta-neuroalianza-section" class="ruta-section ruta-neuroalianza">
+    <div class="ruta-title">Ruta Neuroalianza</div>
+    <div class="bloque-label">Bloque 1</div>
+    <div id="neuro-bloque1" class="equipos-list"></div>
+    <div class="bloque-label">Bloque 2</div>
+    <div id="neuro-bloque2" class="equipos-list"></div>
+  </div>
+
+  <div style="text-align:center; padding: 20px; font-size: 0.8rem;">
+    <a href="admin.html" style="color: var(--text-light);">Admin</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/jurado.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+Crea una aplicación web completa llamada Evaluación de Jurados - Feria Innovación en Salud 2026.
+
+## Descripción
+App para calificar en vivo 20 equipos de una feria de innovación en salud, organizados en
+2 Rutas (Hematológica y Neuroalianza). 3 jurados ingresan su calificación por criterio desde
+su celular, y un administrador supervisa todo desde un panel protegido.
+
+## Funcionalidades
+
+### Pantalla de jurado (acceso sin contraseña)
+- Al entrar, mostrar una pantalla "¿Quién eres?" con un botón grande por cada nombre de la
+  tabla "jurados" (los crea el admin). Al tocar su nombre, guardar su jurado_id en
+  localStorage y pasar directo a la pantalla de calificación (no volver a pedir nada
+  mientras no se borre el localStorage o se toque "Cambiar de jurado").
+- Lista de los 20 equipos agrupada en dos secciones con su propio color: "Ruta
+  Hematológica" y "Ruta Neuroalianza", igual que el orden de exposición (Bloque 1 y
+  Bloque 2 dentro de cada ruta).
+- Cada equipo se expande para mostrar los 5 criterios de la tabla "criterios", cada uno
+  con 5 botones (0,1,2,3,4) tipo selector — al tocar un número se guarda automáticamente
+  en Supabase (upsert por equipo_id + jurado_id + criterio_id, sin botón "Guardar").
+- Marcar visualmente los equipos que el jurado ya calificó completamente (los 5
+  criterios) vs. los pendientes, y mostrar un contador "X/20 equipos calificados".
+- El jurado NO debe ver puntajes totales, promedios, ni las calificaciones de los otros
+  jurados — solo las suyas.
+- Botón pequeño "Cambiar de jurado" que borra el localStorage y vuelve a la pantalla
+  "¿Quién eres?".
+
+### Panel de administrador (protegido con login)
+- Pantalla de login con email y contraseña usando Supabase Auth
+  (supabase.auth.signInWithPassword). Solo el usuario creado manualmente en Supabase
+  puede entrar. Si no hay sesión activa, redirigir siempre a este login.
+- Dashboard: tabla con los 20 equipos (agrupados por Ruta), mostrando el puntaje
+  ponderado promedio de los 3 jurados (0-100) y la posición de cada equipo dentro de su
+  Ruta. Fórmula por jurado: Σ(puntaje_criterio / 4 × peso_criterio) × 100. El promedio
+  del equipo es el promedio de ese puntaje entre los jurados que ya lo calificaron.
+- Vista "Detalle por jurado": permite elegir un jurado y ver únicamente sus 20
+  calificaciones (por criterio), para revisar si le falta calificar algo o si algo se ve
+  raro.
+- Gestión de equipos: tabla editable para agregar, editar o eliminar equipos (número de
+  expositor, nombre, ruta, bloque).
+- Gestión de criterios: tabla editable para cambiar nombre y peso (%) de cada criterio.
+  Mostrar la suma total de los pesos y una advertencia visual en rojo si no suma 100%.
+- Gestión de jurados: agregar, renombrar o eliminar los nombres que aparecen en la
+  pantalla de login de jurados.
+- Botón "Exportar a Excel": genera un .xlsx con una fila por equipo (mismas columnas que
+  el dashboard) usando la librería SheetJS desde CDN.
+- Botón "Exportar a PDF": genera un PDF con la misma tabla de resultados usando jsPDF +
+  jspdf-autotable desde CDN.
+
+## Base de datos (Supabase)
+Las tablas ya existen en Supabase (fueron creadas con SQL directamente), no las vuelvas a
+crear, solo conéctate a ellas:
+- URL: [PEGAR PROJECT URL DE SUPABASE]
+- API Key (anon public): [PEGAR ANON KEY DE SUPABASE]
+
+Tablas existentes:
+- "jurados": id, nombre (text)
+- "equipos": id, numero_expositor (int4), nombre (text), ruta (text), bloque (int4)
+- "criterios": id, nombre (text), peso (float8, ej. 0.20 = 20%), orden (int4)
+- "calificaciones": id, equipo_id (fk), jurado_id (fk), criterio_id (fk), puntaje (int4,
+  0-4), updated_at — con restricción unique(equipo_id, jurado_id, criterio_id), así que
+  los guardados deben hacerse con upsert (onConflict: "equipo_id,jurado_id,criterio_id").
+
+## Diseño visual
+- Paleta: morado principal #6C3483, fondo #FAFAF5, acento Ruta Hematológica #17A398
+  (teal), acento Ruta Neuroalianza #8E44AD (violeta), dorado #FFD700 / plata #C0C0C0 /
+  bronce #CD7F32 para resaltar el 1°, 2° y 3° lugar de cada ruta en el panel de admin.
+- Estilo: moderno, limpio, con tarjetas grandes y botones táctiles fáciles de tocar desde
+  el celular.
+- Mobile-first: la pantalla de jurado la van a usar en el celular durante el evento en
+  vivo, tiene que verse y usarse bien en una pantalla chica. El panel de admin puede
+  asumir pantalla de laptop.
+
+## Estructura de pantallas
+1. Selección de jurado ("¿Quién eres?"): botones con los nombres de la tabla "jurados".
+2. Calificación (jurado): lista de equipos por Ruta y Bloque, con selector 0-4 por
+   criterio y guardado automático.
+3. Login de administrador: email + contraseña (Supabase Auth).
+4. Panel de administrador: dashboard de resultados, detalle por jurado, gestión de
+   equipos, gestión de criterios, gestión de jurados, exportar Excel/PDF.
+
+## Detalles técnicos
+- Una sola página HTML (index.html) con CSS y JavaScript integrado, más una segunda
+  página admin.html para el panel de administrador (enlazada desde index.html con un
+  link discreto "Admin" en el pie de página).
+- Usar la librería @supabase/supabase-js desde CDN.
+- Usar SheetJS (xlsx.full.min.js) y jsPDF + jspdf-autotable desde CDN para las
+  exportaciones.
+- Sin frameworks (no React, no Vue) — JavaScript vanilla, igual que mis otras apps.
+- Todos los datos deben cargarse y guardarse desde Supabase en tiempo real (sin datos de
+  prueba hardcodeados en el código).
+- Manejar el caso de que dos jurados califiquen al mismo tiempo sin pisarse los datos
+  entre sí (cada fila de "calificaciones" es independiente por jurado_id).
